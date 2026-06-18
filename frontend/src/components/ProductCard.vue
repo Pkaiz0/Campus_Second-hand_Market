@@ -1,7 +1,7 @@
 <template>
   <div class="product-card" @click="navigate">
     <div class="card-cover">
-      <img v-if="product.cover_image" :src="product.cover_image" alt="商品封面" />
+      <img v-if="product.cover_image" :src="product.cover_image" alt="商品封面" loading="lazy" width="260" height="200" />
       <div v-else class="cover-placeholder">暂无图片</div>
       <el-tag
         v-if="product.status !== '在售'"
@@ -22,7 +22,9 @@
       <div class="card-footer">
         <span class="price">&yen;{{ product.price }}</span>
         <div class="footer-right">
-          <span v-if="product.like_count" class="like-badge">👍 {{ product.like_count }}</span>
+          <span v-if="product.like_count" class="like-badge">
+            <el-icon :size="12"><Pointer /></el-icon> {{ product.like_count }}
+          </span>
           <div class="seller-row">
             <el-avatar :size="20" :src="product.seller?.avatar_url">
               {{ product.seller?.nickname?.[0] || product.seller?.username?.[0] || '?' }}
@@ -37,6 +39,7 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { Pointer } from '@element-plus/icons-vue'
 
 const props = defineProps<{ product: Record<string, any> }>()
 
@@ -65,15 +68,16 @@ function statusTagType(status: string): '' | 'success' | 'warning' | 'info' | 'd
 <style scoped>
 .product-card {
   background: #fff;
-  border-radius: 8px;
-  border: 1px solid #ebeef5;
+  border-radius: 12px;
+  border: 1px solid #EDE9FE;
   overflow: hidden;
   cursor: pointer;
-  transition: box-shadow 0.3s, transform 0.2s;
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
 }
 
 .product-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.1);
+  border-color: #DDD6FE;
   transform: translateY(-2px);
 }
 
@@ -141,9 +145,10 @@ function statusTagType(status: string): '' | 'success' | 'warning' | 'info' | 'd
 }
 
 .price {
-  color: #f56c6c;
+  color: #DC2626;
   font-weight: bold;
   font-size: 18px;
+  font-variant-numeric: tabular-nums;
 }
 
 .footer-right {
@@ -154,8 +159,11 @@ function statusTagType(status: string): '' | 'success' | 'warning' | 'info' | 'd
 
 .like-badge {
   font-size: 12px;
-  color: #f56c6c;
+  color: #7C3AED;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .seller-row {

@@ -1,10 +1,10 @@
 <template>
   <div class="floating-panel" v-if="authStore.isLoggedIn">
-    <div class="floating-btn" @click="$router.push('/publish')" title="发闲置">
+    <div class="floating-btn" @click="$router.push('/publish')" role="button" aria-label="发布闲置商品">
       <el-icon :size="22"><Plus /></el-icon>
       <span>发闲置</span>
     </div>
-    <div class="floating-btn" @click="$router.push('/chat')" title="消息">
+    <div class="floating-btn" @click="$router.push('/chat')" role="button" aria-label="查看消息">
       <el-icon :size="22"><ChatDotRound /></el-icon>
       <span>消息</span>
     </div>
@@ -38,24 +38,25 @@ const authStore = useAuthStore()
   padding: 12px 8px;
   border-radius: 12px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: box-shadow 0.2s, border-color 0.2s;
   background: #fff;
-  border: 1px solid #ebeef5;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #EDE9FE;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
   min-width: 64px;
 }
 
 .floating-btn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.15);
+  border-color: #DDD6FE;
 }
 
 .floating-btn:active {
-  transform: scale(0.96);
+  box-shadow: 0 1px 4px rgba(124, 58, 237, 0.1);
 }
 
 .floating-btn .el-icon {
   font-size: 22px;
+  color: #7C3AED;
 }
 
 .floating-btn span {
@@ -65,11 +66,11 @@ const authStore = useAuthStore()
 }
 
 .floating-btn:first-child .el-icon {
-  color: #e6a23c;
+  color: #16A34A;
 }
 
 .floating-btn:last-child .el-icon {
-  color: #409eff;
+  color: #7C3AED;
 }
 
 @media (max-width: 768px) {

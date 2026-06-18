@@ -1,7 +1,7 @@
 <template>
   <el-header class="navbar">
     <div class="navbar-inner">
-      <router-link to="/" class="logo">🎓 校园二手</router-link>
+      <router-link to="/" class="logo">校园二手</router-link>
       <div class="nav-right">
         <template v-if="authStore.isLoggedIn">
           <span class="welcome">你好，{{ authStore.user?.nickname || authStore.user?.username }}</span>
@@ -36,7 +36,7 @@ onMounted(async () => {
 <style scoped>
 .navbar {
   background: #fff;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #EDE9FE;
   padding: 0 20px;
   position: sticky;
   top: 0;
@@ -53,7 +53,7 @@ onMounted(async () => {
 .logo {
   font-size: 20px;
   font-weight: bold;
-  color: #409eff;
+  color: #7C3AED;
   text-decoration: none;
 }
 .nav-right {
@@ -62,7 +62,7 @@ onMounted(async () => {
   gap: 12px;
 }
 .welcome {
-  color: #666;
+  color: #606266;
   font-size: 14px;
 }
 </style>

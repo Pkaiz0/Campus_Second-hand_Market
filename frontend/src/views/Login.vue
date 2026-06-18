@@ -49,22 +49,27 @@ async function onSubmit() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f5f7fa;
+  background: #FAF5FF;
 }
 .auth-card {
   width: 400px;
   padding: 40px;
   background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(124, 58, 237, 0.08);
+  border: 1px solid #EDE9FE;
 }
 .auth-card h2 {
   text-align: center;
   margin-bottom: 24px;
+  color: #1F2937;
 }
 .tip {
   text-align: center;
-  color: #999;
+  color: #6B7280;
   font-size: 14px;
+}
+.tip a {
+  color: #7C3AED;
 }
 </style>

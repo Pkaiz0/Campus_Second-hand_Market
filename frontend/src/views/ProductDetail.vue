@@ -33,6 +33,7 @@
                   v-if="currentImage"
                   :src="currentImage"
                   alt="商品图片"
+                  loading="lazy"
                 />
                 <div v-else class="no-image">暂无图片</div>
               </div>
@@ -44,6 +45,9 @@
                   :class="{ active: currentImage === img }"
                   @click="currentImage = img"
                   alt="缩略图"
+                  loading="lazy"
+                  width="72"
+                  height="72"
                 />
               </div>
             </div>
@@ -105,28 +109,31 @@
                   <el-button
                     size="large"
                     :type="store.currentProduct.is_liked ? 'danger' : 'default'"
+                    :icon="Pointer"
                     @click="handleLike"
                   >
-                    {{ store.currentProduct.is_liked ? '❤️ 已赞' : '🤍 点赞' }}
+                    {{ store.currentProduct.is_liked ? '已赞' : '点赞' }}
                     <span v-if="store.currentProduct.like_count">({{ store.currentProduct.like_count }})</span>
                   </el-button>
 
                   <el-button
                     size="large"
                     :type="store.currentProduct.is_favorited ? 'warning' : 'default'"
+                    :icon="Star"
                     @click="handleFavorite"
                   >
-                    {{ store.currentProduct.is_favorited ? '⭐ 已收藏' : '☆ 收藏' }}
+                    {{ store.currentProduct.is_favorited ? '已收藏' : '收藏' }}
                   </el-button>
 
                   <!-- Contact seller -->
                   <el-button
                     size="large"
                     type="primary"
+                    :icon="ChatDotRound"
                     :disabled="contacting"
                     @click="handleContactSeller"
                   >
-                    💬 联系卖家
+                    联系卖家
                   </el-button>
                 </template>
 
@@ -220,6 +227,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useProductStore } from '@/stores/product'
 import { useAuthStore } from '@/stores/auth'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { Pointer, Star, ChatDotRound } from '@element-plus/icons-vue'
 import NavBar from '@/components/NavBar.vue'
 
 const route = useRoute()
@@ -396,7 +404,7 @@ async function handleContactSeller() {
 .product-title {
   font-size: 24px;
   margin: 0 0 16px 0;
-  color: #303133;
+  color: #1F2937;
 }
 
 .price-box {
@@ -408,8 +416,9 @@ async function handleContactSeller() {
 
 .price {
   font-size: 28px;
-  color: #f56c6c;
+  color: #DC2626;
   font-weight: bold;
+  font-variant-numeric: tabular-nums;
 }
 
 .meta-row {
@@ -432,8 +441,9 @@ async function handleContactSeller() {
 
 .seller-card {
   padding: 12px;
-  background: #f5f7fa;
-  border-radius: 8px;
+  background: #FAF5FF;
+  border-radius: 12px;
+  border: 1px solid #EDE9FE;
 }
 
 .seller-link {
@@ -528,5 +538,43 @@ async function handleContactSeller() {
   margin-top: 12px;
   display: flex;
   justify-content: center;
+}
+
+.comment-item {
+  border-bottom-color: #EDE9FE;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .detail-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .gallery-section {
+    flex: none;
+  }
+
+  .main-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .product-title {
+    font-size: 20px;
+  }
+
+  .price {
+    font-size: 24px;
+  }
+
+  .action-buttons {
+    flex-wrap: wrap;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
 }
 </style>
