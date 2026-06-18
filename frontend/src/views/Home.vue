@@ -4,22 +4,6 @@
     <el-main>
       <FloatingPanel />
       <div class="container">
-        <!-- Top Search Bar -->
-        <div class="search-bar">
-          <el-input
-            v-model="keyword"
-            placeholder="搜索你想要的宝贝"
-            clearable
-            size="large"
-            aria-label="搜索商品"
-            @keyup.enter="handleSearch"
-          >
-            <template #append>
-              <el-button :icon="Search" @click="handleSearch">搜索</el-button>
-            </template>
-          </el-input>
-        </div>
-
         <!-- Category Cards Grid -->
         <div class="category-grid">
           <div
@@ -65,10 +49,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import {
-  Search,
   Monitor,
   Reading,
   Goods,
@@ -83,10 +66,9 @@ import FloatingPanel from '@/components/FloatingPanel.vue'
 
 const store = useProductStore()
 const route = useRoute()
-const keyword = ref('')
 
 const categories = [
-  { label: '数码', value: '数码', icon: Monitor, color: '#7C3AED', bg: '#F3E8FF', bgActive: '#EDE9FE' },
+  { label: '数码', value: '数码', icon: Monitor, color: '#FF6A00', bg: '#FFF7ED', bgActive: '#FFEDD5' },
   { label: '教材', value: '教材', icon: Reading, color: '#16A34A', bg: '#DCFCE7', bgActive: '#BBF7D0' },
   { label: '服饰', value: '服饰', icon: Goods, color: '#D97706', bg: '#FEF3C7', bgActive: '#FDE68A' },
   { label: '宿舍用品', value: '宿舍用品', icon: House, color: '#DC2626', bg: '#FEE2E2', bgActive: '#FECACA' },
@@ -95,8 +77,9 @@ const categories = [
 ]
 
 const selectedCategory = ref('')
+const keyword = ref('')
 
-async function handleSearch() {
+async function doSearch() {
   store.currentPage = 1
   await store.fetchProducts({
     keyword: keyword.value || undefined,
@@ -106,8 +89,7 @@ async function handleSearch() {
 
 function selectCategory(cat: (typeof categories)[number]) {
   selectedCategory.value = selectedCategory.value === cat.value ? '' : cat.value
-  store.currentPage = 1
-  handleSearch()
+  doSearch()
 }
 
 async function handlePageChange() {
@@ -117,12 +99,21 @@ async function handlePageChange() {
   })
 }
 
+// Sync keyword from route query (set by NavBar search)
+watch(() => route.query.keyword, (val) => {
+  keyword.value = (val as string) || ''
+  doSearch()
+}, { immediate: false })
+
 onMounted(async () => {
+  // Read keyword from query on initial load
+  if (route.query.keyword) {
+    keyword.value = route.query.keyword as string
+  }
   if (route.query.seller_id) {
-    // seller filter still supported via query param
     await store.fetchProducts({ seller_id: Number(route.query.seller_id) })
   } else {
-    await store.fetchProducts()
+    await doSearch()
   }
 })
 </script>
@@ -132,41 +123,6 @@ onMounted(async () => {
   max-width: 1200px;
   margin: 24px auto;
   padding: 0 20px;
-}
-
-/* Search Bar */
-.search-bar {
-  margin-bottom: 24px;
-}
-
-.search-bar :deep(.el-input--large) {
-  border-radius: 12px;
-}
-
-.search-bar :deep(.el-input__wrapper) {
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.08);
-  transition: box-shadow 0.2s;
-}
-
-.search-bar :deep(.el-input__wrapper:hover),
-.search-bar :deep(.el-input__wrapper.is-focus) {
-  box-shadow: 0 2px 16px rgba(124, 58, 237, 0.16);
-}
-
-.search-bar :deep(.el-input-group__append) {
-  background: #7C3AED;
-  border-color: #7C3AED;
-  color: #fff;
-}
-
-.search-bar :deep(.el-input-group__append .el-button) {
-  color: #fff;
-}
-
-.search-bar :deep(.el-input-group__append:hover) {
-  background: #6D28D9;
-  border-color: #6D28D9;
 }
 
 /* Category Cards */

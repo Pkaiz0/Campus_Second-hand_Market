@@ -69,15 +69,15 @@ function statusTagType(status: string): '' | 'success' | 'warning' | 'info' | 'd
 .product-card {
   background: #fff;
   border-radius: 12px;
-  border: 1px solid #EDE9FE;
+  border: 1px solid #F0F0F0;
   overflow: hidden;
   cursor: pointer;
   transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
 }
 
 .product-card:hover {
-  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.1);
-  border-color: #DDD6FE;
+  box-shadow: 0 4px 16px rgba(255, 106, 0, 0.08);
+  border-color: #FFD5A8;
   transform: translateY(-2px);
 }
 
@@ -159,7 +159,7 @@ function statusTagType(status: string): '' | 'success' | 'warning' | 'info' | 'd
 
 .like-badge {
   font-size: 12px;
-  color: #7C3AED;
+  color: #FF6A00;
   white-space: nowrap;
   display: flex;
   align-items: center;

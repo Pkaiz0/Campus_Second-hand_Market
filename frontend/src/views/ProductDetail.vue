@@ -441,9 +441,9 @@ async function handleContactSeller() {
 
 .seller-card {
   padding: 12px;
-  background: #FAF5FF;
+  background: #FFF7ED;
   border-radius: 12px;
-  border: 1px solid #EDE9FE;
+  border: 1px solid #FFEDD5;
 }
 
 .seller-link {

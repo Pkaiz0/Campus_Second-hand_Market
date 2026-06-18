@@ -342,7 +342,7 @@ function removeImage(idx: number) {
 }
 
 .upload-trigger:hover {
-  border-color: #7C3AED;
+  border-color: #FF6A00;
 }
 
 .upload-hint {
