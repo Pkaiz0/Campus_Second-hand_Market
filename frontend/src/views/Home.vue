@@ -2,67 +2,36 @@
   <div class="home">
     <NavBar />
     <el-main>
+      <FloatingPanel />
       <div class="container">
-        <!-- Filter Bar -->
-        <el-card class="filter-card" shadow="never">
-          <el-form class="filter-form" :inline="true">
-            <el-form-item label="搜索">
-              <el-input
-                v-model="filters.keyword"
-                placeholder="请输入关键词"
-                clearable
-                @keyup.enter="handleSearch"
-              />
-            </el-form-item>
-            <el-form-item label="分类">
-              <el-select
-                v-model="filters.category"
-                placeholder="请选择分类"
-                clearable
-                @change="handleSearch"
-              >
-                <el-option label="数码" value="数码" />
-                <el-option label="教材" value="教材" />
-                <el-option label="服饰" value="服饰" />
-                <el-option label="宿舍用品" value="宿舍用品" />
-                <el-option label="运动" value="运动" />
-                <el-option label="美妆" value="美妆" />
-              </el-select>
-            </el-form-item>
-            <el-form-item label="成色">
-              <el-select
-                v-model="filters.condition"
-                placeholder="请选择成色"
-                clearable
-                @change="handleSearch"
-              >
-                <el-option label="全新" value="全新" />
-                <el-option label="几乎全新" value="几乎全新" />
-                <el-option label="轻微使用痕迹" value="轻微使用痕迹" />
-                <el-option label="明显使用痕迹" value="明显使用痕迹" />
-              </el-select>
-            </el-form-item>
-            <el-form-item label="价格">
-              <el-input-number
-                v-model="filters.min_price"
-                :min="0"
-                placeholder="最低价"
-                controls-position="right"
-              />
-              <span class="price-separator">-</span>
-              <el-input-number
-                v-model="filters.max_price"
-                :min="0"
-                placeholder="最高价"
-                controls-position="right"
-              />
-            </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="handleSearch">搜索</el-button>
-              <el-button @click="handleReset">重置</el-button>
-            </el-form-item>
-          </el-form>
-        </el-card>
+        <!-- Top Search Bar -->
+        <div class="search-bar">
+          <el-input
+            v-model="keyword"
+            placeholder="搜索你想要的宝贝"
+            clearable
+            size="large"
+            @keyup.enter="handleSearch"
+          >
+            <template #append>
+              <el-button :icon="Search" @click="handleSearch">搜索</el-button>
+            </template>
+          </el-input>
+        </div>
+
+        <!-- Category Cards Grid -->
+        <div class="category-grid">
+          <div
+            v-for="cat in categories"
+            :key="cat.value"
+            class="category-card"
+            :style="{ background: cat.bg }"
+            @click="selectCategory(cat)"
+          >
+            <div class="card-icon" :style="{ color: cat.iconColor }">{{ cat.icon }}</div>
+            <div class="card-label">{{ cat.label }}</div>
+          </div>
+        </div>
 
         <!-- Product Grid -->
         <div v-loading="store.loading" class="product-grid">
@@ -90,59 +59,57 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { Search } from '@element-plus/icons-vue'
 import { useProductStore } from '@/stores/product'
 import NavBar from '@/components/NavBar.vue'
 import ProductCard from '@/components/ProductCard.vue'
+import FloatingPanel from '@/components/FloatingPanel.vue'
 
 const store = useProductStore()
 const route = useRoute()
+const keyword = ref('')
 
-const filters = reactive({
-  keyword: '',
-  category: '',
-  condition: '',
-  min_price: undefined as number | undefined,
-  max_price: undefined as number | undefined,
-  seller_id: undefined as number | undefined,
-})
+const categories = [
+  { label: '数码', value: '数码', icon: '💻', iconColor: '#409eff', bg: '#ecf5ff' },
+  { label: '教材', value: '教材', icon: '📚', iconColor: '#67c23a', bg: '#f0f9eb' },
+  { label: '服饰', value: '服饰', icon: '👗', iconColor: '#e6a23c', bg: '#fdf6ec' },
+  { label: '宿舍用品', value: '宿舍用品', icon: '🏠', iconColor: '#f56c6c', bg: '#fef0f0' },
+  { label: '运动', value: '运动', icon: '⚽', iconColor: '#909399', bg: '#f4f4f5' },
+  { label: '美妆', value: '美妆', icon: '💄', iconColor: '#e91e8c', bg: '#fdf2f8' },
+]
 
-function buildParams(): Record<string, any> {
-  const params: Record<string, any> = {}
-  if (filters.keyword) params.keyword = filters.keyword
-  if (filters.category) params.category = filters.category
-  if (filters.condition) params.condition = filters.condition
-  if (filters.min_price !== undefined) params.min_price = filters.min_price
-  if (filters.max_price !== undefined) params.max_price = filters.max_price
-  if (filters.seller_id !== undefined) params.seller_id = filters.seller_id
-  return params
-}
+const selectedCategory = ref('')
 
 async function handleSearch() {
   store.currentPage = 1
-  await store.fetchProducts(buildParams())
+  await store.fetchProducts({
+    keyword: keyword.value || undefined,
+    category: selectedCategory.value || undefined,
+  })
 }
 
-async function handleReset() {
-  filters.keyword = ''
-  filters.category = ''
-  filters.condition = ''
-  filters.min_price = undefined
-  filters.max_price = undefined
+function selectCategory(cat: (typeof categories)[number]) {
+  selectedCategory.value = selectedCategory.value === cat.value ? '' : cat.value
   store.currentPage = 1
-  await store.fetchProducts(buildParams())
+  handleSearch()
 }
 
 async function handlePageChange() {
-  await store.fetchProducts(buildParams())
+  await store.fetchProducts({
+    keyword: keyword.value || undefined,
+    category: selectedCategory.value || undefined,
+  })
 }
 
 onMounted(async () => {
   if (route.query.seller_id) {
-    filters.seller_id = Number(route.query.seller_id)
+    // seller filter still supported via query param
+    await store.fetchProducts({ seller_id: Number(route.query.seller_id) })
+  } else {
+    await store.fetchProducts()
   }
-  await store.fetchProducts(buildParams())
 })
 </script>
 
@@ -150,21 +117,61 @@ onMounted(async () => {
 .container {
   max-width: 1200px;
   margin: 24px auto;
+  padding-right: 80px;
 }
 
-.filter-card {
-  margin-bottom: 20px;
+/* Search Bar */
+.search-bar {
+  margin-bottom: 24px;
 }
 
-.filter-form {
+.search-bar :deep(.el-input--large) {
+  border-radius: 8px;
+}
+
+.search-bar :deep(.el-input__wrapper) {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Category Cards */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.category-card {
+  border-radius: 12px;
+  padding: 16px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  user-select: none;
 }
 
-.price-separator {
-  margin: 0 8px;
-  color: #909399;
+.category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.category-card:active {
+  transform: scale(0.97);
+}
+
+.card-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.card-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #303133;
 }
 
 .product-grid {
@@ -177,5 +184,24 @@ onMounted(async () => {
   display: flex;
   justify-content: center;
   margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .category-card {
+    padding: 12px 8px;
+  }
+
+  .card-icon {
+    font-size: 24px;
+  }
+
+  .card-label {
+    font-size: 12px;
+  }
 }
 </style>

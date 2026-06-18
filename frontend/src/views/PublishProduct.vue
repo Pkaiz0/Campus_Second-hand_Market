@@ -63,6 +63,7 @@
                     <el-option label="宿舍用品" value="宿舍用品" />
                     <el-option label="运动" value="运动" />
                     <el-option label="美妆" value="美妆" />
+                    <el-option label="其他" value="其他" />
                   </el-select>
                 </el-form-item>
               </el-col>
