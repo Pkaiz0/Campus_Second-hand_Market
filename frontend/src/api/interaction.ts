@@ -32,3 +32,8 @@ export function getMyFavorites(params?: { page?: number; page_size?: number }) {
 export function toggleLike(productId: number) {
   return api.post(`/products/${productId}/like`)
 }
+
+/** 获取我的点赞 */
+export function getMyLikes(params?: { page?: number; page_size?: number }) {
+  return api.get('/users/me/likes', { params })
+}

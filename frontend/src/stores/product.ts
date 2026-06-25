@@ -141,10 +141,18 @@ export const useProductStore = defineStore('product', () => {
   /** 切换收藏 */
   async function toggleFavoriteAction(productId: number) {
     const res = await toggleFavorite(productId)
+    // 更新详情页状态
     if (currentProduct.value && currentProduct.value.id === productId) {
       currentProduct.value.is_favorited = res.data.favorited
       const delta = res.data.favorited ? 1 : -1
       currentProduct.value.favorite_count = Math.max(0, (currentProduct.value.favorite_count || 0) + delta)
+    }
+    // 更新列表中的状态
+    const idx = products.value.findIndex((p: any) => p.id === productId)
+    if (idx >= 0) {
+      products.value[idx].is_favorited = res.data.favorited
+      const delta = res.data.favorited ? 1 : -1
+      products.value[idx].favorite_count = Math.max(0, (products.value[idx].favorite_count || 0) + delta)
     }
     return res.data
   }

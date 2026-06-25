@@ -82,76 +82,77 @@ async function onSubmit() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #FFF7ED;
+  background: var(--color-primary-bg);
   background-image:
-    radial-gradient(circle at 20% 80%, rgba(255, 106, 0, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(255, 106, 0, 0.04) 0%, transparent 50%);
+    radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.04) 0%, transparent 50%);
 }
 
 .auth-card {
   width: 420px;
-  padding: 40px;
+  padding: var(--spacing-2xl);
   background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-  border: 1px solid #F0F0F0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--el-border-color-light);
 }
 
 .auth-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: var(--spacing-xl);
 }
 
 .auth-logo {
-  margin-bottom: 16px;
+  margin-bottom: var(--spacing-md);
 }
 
 .auth-header h2 {
+  font-family: 'Poppins', sans-serif;
   font-size: 22px;
   font-weight: 700;
-  color: #1F2937;
+  color: var(--color-foreground);
   margin: 0 0 6px;
 }
 
 .subtitle {
   font-size: 14px;
-  color: #9CA3AF;
+  color: var(--color-muted);
   margin: 0;
 }
 
 .btn-submit {
   width: 100%;
   height: 44px;
-  background: #FF6A00;
-  border-color: #FF6A00;
-  border-radius: 22px;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  border-radius: var(--radius-full);
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 4px;
 }
 
 .btn-submit:hover {
-  background: #E55D00;
-  border-color: #E55D00;
+  background: var(--el-color-primary-dark-2);
+  border-color: var(--el-color-primary-dark-2);
 }
 
 .auth-footer {
   text-align: center;
-  color: #9CA3AF;
+  color: var(--color-muted);
   font-size: 14px;
-  margin-top: 20px;
+  margin-top: var(--spacing-lg);
 }
 
 .auth-footer a {
-  color: #FF6A00;
+  color: var(--color-primary);
   font-weight: 500;
 }
 
 @media (max-width: 480px) {
   .auth-card {
     width: 100%;
-    margin: 16px;
-    padding: 32px 24px;
+    margin: var(--spacing-md);
+    padding: var(--spacing-xl) var(--spacing-lg);
   }
 }
 </style>

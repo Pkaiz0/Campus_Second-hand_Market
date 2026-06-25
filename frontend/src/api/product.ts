@@ -10,6 +10,8 @@ export function getProducts(params: {
   min_price?: number
   max_price?: number
   seller_id?: number
+  status?: string
+  include_delisted?: boolean
 }) {
   return api.get('/products', { params })
 }
@@ -61,4 +63,13 @@ export function uploadProductImage(productId: number, file: File) {
 /** 变更商品状态 */
 export function updateProductStatus(productId: number, status: string) {
   return api.patch(`/products/${productId}/status`, { status })
+}
+
+/** 获取我的商品（当前登录用户，包含下架商品） */
+export function getMyProducts(params?: {
+  page?: number
+  page_size?: number
+  status?: string
+}) {
+  return api.get('/products/me', { params })
 }

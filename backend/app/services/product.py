@@ -246,13 +246,18 @@ async def get_products(
     min_price: Optional[float] = None,
     max_price: Optional[float] = None,
     seller_id: Optional[int] = None,
+    status: Optional[str] = None,
     include_delisted: bool = False,
+    current_user_id: Optional[int] = None,
 ) -> PaginatedData:
     """商品列表（分页 + 多条件筛选）"""
     query = select(Product).options(selectinload(Product.seller))
 
-    # 默认排除下架商品
-    if not include_delisted:
+    # 按状态筛选
+    if status:
+        query = query.where(Product.status == _resolve_status(status))
+    elif not include_delisted:
+        # 默认排除下架商品
         query = query.where(Product.status != ProductStatus.DELISTED)
 
     # 按卖家筛选
@@ -319,10 +324,32 @@ async def get_products(
             )).all()
         )
 
+        # 当前用户的收藏/点赞状态
+        favorited_ids = set()
+        liked_ids = set()
+        if current_user_id:
+            fav_rows = (await db.execute(
+                select(Favorite.product_id).where(
+                    Favorite.user_id == current_user_id,
+                    Favorite.product_id.in_(product_ids),
+                )
+            )).scalars().all()
+            favorited_ids = set(fav_rows)
+
+            like_rows = (await db.execute(
+                select(Like.product_id).where(
+                    Like.user_id == current_user_id,
+                    Like.product_id.in_(product_ids),
+                )
+            )).scalars().all()
+            liked_ids = set(like_rows)
+
         for p in products:
             p.comment_count = comment_counts.get(p.id, 0)
             p.favorite_count = favorite_counts.get(p.id, 0)
             p.like_count = like_counts.get(p.id, 0)
+            p.is_favorited = p.id in favorited_ids
+            p.is_liked = p.id in liked_ids
 
     items = [ProductResponse.model_validate(p) for p in products]
 

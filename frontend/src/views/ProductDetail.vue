@@ -337,13 +337,13 @@ async function handleContactSeller() {
 <style scoped>
 .container {
   max-width: 1200px;
-  margin: 24px auto;
-  padding: 0 20px;
+  margin: var(--spacing-lg) auto;
+  padding: 0 var(--spacing-lg);
 }
 
 .detail-layout {
   display: flex;
-  gap: 32px;
+  gap: var(--spacing-xl);
 }
 
 .gallery-section {
@@ -353,7 +353,7 @@ async function handleContactSeller() {
 .main-image {
   width: 480px;
   height: 480px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background: #f5f7fa;
   display: flex;
@@ -368,14 +368,14 @@ async function handleContactSeller() {
 }
 
 .no-image {
-  color: #c0c4cc;
+  color: var(--color-muted);
   font-size: 16px;
 }
 
 .thumbnail-list {
   display: flex;
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
 }
 
 .thumbnail-list img {
@@ -389,11 +389,11 @@ async function handleContactSeller() {
 }
 
 .thumbnail-list img.active {
-  border-color: #409eff;
+  border-color: var(--color-primary);
 }
 
 .thumbnail-list img:hover {
-  border-color: #a0cfff;
+  border-color: var(--color-primary-light);
 }
 
 .info-section {
@@ -402,54 +402,56 @@ async function handleContactSeller() {
 }
 
 .product-title {
+  font-family: 'Poppins', sans-serif;
   font-size: 24px;
-  margin: 0 0 16px 0;
-  color: #1F2937;
+  font-weight: 600;
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--color-foreground);
 }
 
 .price-box {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
 }
 
 .price {
   font-size: 28px;
-  color: #DC2626;
+  color: var(--color-destructive);
   font-weight: bold;
   font-variant-numeric: tabular-nums;
 }
 
 .meta-row {
   display: flex;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .description h3 {
   font-size: 16px;
-  margin: 0 0 8px 0;
-  color: #303133;
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--color-foreground);
 }
 
 .description p {
-  color: #666;
+  color: var(--color-muted);
   line-height: 1.8;
   white-space: pre-wrap;
   margin: 0;
 }
 
 .seller-card {
-  padding: 12px;
-  background: #FFF7ED;
-  border-radius: 12px;
-  border: 1px solid #FFEDD5;
+  padding: var(--spacing-md);
+  background: var(--color-primary-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-primary-border);
 }
 
 .seller-link {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-md);
   text-decoration: none;
   color: inherit;
 }
@@ -462,24 +464,24 @@ async function handleContactSeller() {
 .seller-name {
   font-size: 15px;
   font-weight: 500;
-  color: #303133;
+  color: var(--color-foreground);
 }
 
 .seller-username {
   font-size: 13px;
-  color: #999;
+  color: var(--color-muted);
   margin-top: 2px;
 }
 
 .action-buttons {
   display: flex;
-  gap: 12px;
-  margin-top: 16px;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
 }
 
 .publish-time {
-  margin-top: 16px;
-  color: #c0c4cc;
+  margin-top: var(--spacing-md);
+  color: var(--color-muted);
   font-size: 13px;
 }
 
@@ -488,24 +490,24 @@ async function handleContactSeller() {
 }
 .comment-section h3 {
   font-size: 16px;
-  margin: 0 0 16px;
+  margin: 0 0 var(--spacing-md);
 }
 .comment-input {
-  margin-bottom: 20px;
+  margin-bottom: var(--spacing-lg);
 }
 .comments-list {
   min-height: 60px;
 }
 .no-comments {
   text-align: center;
-  color: #c0c4cc;
-  padding: 24px 0;
+  color: var(--color-muted);
+  padding: var(--spacing-lg) 0;
 }
 .comment-item {
   display: flex;
   gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #f0f0f0;
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--el-border-color-light);
   align-items: flex-start;
 }
 .comment-body {
@@ -519,36 +521,32 @@ async function handleContactSeller() {
 }
 .comment-username {
   font-weight: 500;
-  color: #303133;
+  color: var(--color-foreground);
   font-size: 14px;
 }
 .comment-time {
   font-size: 12px;
-  color: #c0c4cc;
+  color: var(--color-muted);
 }
 .comment-content {
   margin: 0;
-  color: #606266;
+  color: var(--color-muted);
   font-size: 14px;
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: break-word;
 }
 .comment-pagination {
-  margin-top: 12px;
+  margin-top: var(--spacing-md);
   display: flex;
   justify-content: center;
-}
-
-.comment-item {
-  border-bottom-color: #EDE9FE;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   .detail-layout {
     flex-direction: column;
-    gap: 20px;
+    gap: var(--spacing-lg);
   }
 
   .gallery-section {
@@ -574,7 +572,7 @@ async function handleContactSeller() {
   }
 
   .container {
-    padding: 0 12px;
+    padding: 0 var(--spacing-md);
   }
 }
 </style>

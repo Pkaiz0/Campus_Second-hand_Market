@@ -18,6 +18,7 @@ class ProductCategory(str, enum.Enum):
     DORM = "宿舍用品"
     SPORTS = "运动"
     BEAUTY = "美妆"
+    OTHER = "其他"
 
 
 class ProductCondition(str, enum.Enum):

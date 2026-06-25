@@ -23,7 +23,7 @@ from app.services.product import (
     get_product_detail,
     get_products,
 )
-from app.utils.deps import get_current_user
+from app.utils.deps import get_current_user, get_current_user_optional
 from app.models.user import User
 
 router = APIRouter()
@@ -39,9 +39,12 @@ async def list_products(
     min_price: Optional[float] = Query(None, ge=0, description="最低价格"),
     max_price: Optional[float] = Query(None, ge=0, description="最高价格"),
     seller_id: Optional[int] = Query(None, description="卖家 ID"),
+    status: Optional[str] = Query(None, description="商品状态: 在售/已售出/下架"),
+    include_delisted: bool = Query(False, description="是否包含下架商品"),
+    current_user: User | None = Depends(get_current_user_optional),
     db: AsyncSession = Depends(get_db),
 ):
-    """商品列表（公开）"""
+    """商品列表（公开，登录用户可看到自己的收藏/点赞状态）"""
     result = await get_products(
         db=db,
         page=page,
@@ -52,6 +55,30 @@ async def list_products(
         min_price=min_price,
         max_price=max_price,
         seller_id=seller_id,
+        status=status,
+        include_delisted=include_delisted,
+        current_user_id=current_user.id if current_user else None,
+    )
+    return PaginatedResponse(data=result)
+
+
+@router.get("/me", response_model=PaginatedResponse[ProductResponse])
+async def list_my_products(
+    page: int = Query(1, ge=1, description="页码"),
+    page_size: int = Query(20, ge=1, le=100, description="每页数量"),
+    status: Optional[str] = Query(None, description="商品状态: 在售/已售出/下架"),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """获取当前登录用户的商品（包含下架商品）"""
+    result = await get_products(
+        db=db,
+        page=page,
+        page_size=page_size,
+        seller_id=current_user.id,
+        status=status,
+        include_delisted=True,
+        current_user_id=current_user.id,
     )
     return PaginatedResponse(data=result)
 

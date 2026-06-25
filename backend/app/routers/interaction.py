@@ -13,6 +13,7 @@ from app.services.interaction import (
     get_comments,
     toggle_favorite,
     get_my_favorites,
+    get_my_likes,
     toggle_like,
 )
 from app.utils.deps import get_current_user
@@ -87,6 +88,18 @@ async def my_favorites(
 ):
     """获取我的收藏列表（需登录）"""
     result = await get_my_favorites(db, current_user, page, page_size)
+    return PaginatedResponse(data=result)
+
+
+@router.get("/users/me/likes", response_model=PaginatedResponse)
+async def my_likes(
+    page: int = Query(1, ge=1, description="页码"),
+    page_size: int = Query(20, ge=1, le=100, description="每页数量"),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """获取我的点赞列表（需登录）"""
+    result = await get_my_likes(db, current_user, page, page_size)
     return PaginatedResponse(data=result)
 
 

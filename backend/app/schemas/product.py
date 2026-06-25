@@ -26,7 +26,7 @@ class ProductCreate(BaseModel):
     title: str = Field(min_length=1, max_length=100, description="商品标题")
     description: str = Field(min_length=1, max_length=2000, description="商品描述")
     price: Decimal = Field(gt=0, description="价格")
-    category: str = Field(description="商品分类: 数码/教材/服饰/宿舍用品/运动/美妆")
+    category: str = Field(description="商品分类: 数码/教材/服饰/宿舍用品/运动/美妆/其他")
     condition: str = Field(description="新旧程度: 全新/几乎全新/轻微使用痕迹/明显使用痕迹")
 
 

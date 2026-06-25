@@ -25,6 +25,7 @@
               v-for="product in products"
               :key="product.id"
               :product="product"
+              show-placeholder
             />
           </div>
           <el-empty v-if="!productsLoading && products.length === 0" description="该用户暂无在售商品" />

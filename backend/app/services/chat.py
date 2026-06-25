@@ -178,6 +178,9 @@ async def get_messages(
 
     items = [MessageResponse.model_validate(m) for m in messages]
 
+    # 自动标记对方发来的未读消息为已读
+    await mark_read(db, conversation_id, user.id)
+
     return PaginatedData(items=items, total=total, page=page, page_size=page_size)
 
 

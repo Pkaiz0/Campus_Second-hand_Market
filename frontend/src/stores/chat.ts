@@ -67,6 +67,9 @@ export const useChatStore = defineStore('chat', () => {
       conv.unread_count = 0
     }
 
+    // 刷新会话列表以同步未读数（防止刷新页面后仍显示未读）
+    fetchConversations().catch(() => {})
+
     // 建立 WebSocket
     wsConnect(conversationId)
 
@@ -80,9 +83,11 @@ export const useChatStore = defineStore('chat', () => {
             conversation_id: data.conversation_id,
             sender_id: data.sender_id,
             content: data.content,
-            is_read: data.is_read,
+            is_read: true,
             created_at: data.created_at,
           })
+          // 实时标记已读（防止刷新后显示未读）
+          markRead(conversationId).catch(() => {})
         }
         // 更新会话列表中的最后消息
         const c = conversations.value.find((item: any) => item.id === conversationId)

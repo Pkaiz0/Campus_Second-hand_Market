@@ -44,11 +44,11 @@ const routes = [
     component: () => import('@/views/ProductEdit.vue'),
     meta: { requiresAuth: true },
   },
-  // ── Phase 4: 收藏模块 ──
+  // ── Phase 4: 我的商品 ──
   {
-    path: '/me/favorites',
-    name: 'MyFavorites',
-    component: () => import('@/views/MyFavorites.vue'),
+    path: '/me/products',
+    name: 'MyProducts',
+    component: () => import('@/views/MyProducts.vue'),
     meta: { requiresAuth: true },
   },
   // ── Phase 5: 聊天模块 ──

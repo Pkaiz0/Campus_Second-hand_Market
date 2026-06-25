@@ -203,6 +203,48 @@ async def get_my_favorites(
     )
 
 
+# ── 我的喜欢 ──
+
+async def get_my_likes(
+    db: AsyncSession, user: User, page: int = 1, page_size: int = 20
+) -> PaginatedData:
+    """获取当前用户的点赞列表（按点赞时间倒序），含完整商品数据"""
+    query = (
+        select(Like)
+        .options(selectinload(Like.product).selectinload(Product.seller))
+        .where(Like.user_id == user.id)
+        .order_by(Like.created_at.desc())
+    )
+
+    count_query = select(func.count()).select_from(query.subquery())
+    total = (await db.execute(count_query)).scalar() or 0
+
+    offset = (page - 1) * page_size
+    query = query.offset(offset).limit(page_size)
+    result = await db.execute(query)
+    likes = result.scalars().all()
+
+    from app.schemas.product import ProductResponse
+
+    items = []
+    for like in likes:
+        item = {
+            "id": like.id,
+            "user_id": like.user_id,
+            "product_id": like.product_id,
+            "created_at": like.created_at,
+            "product": ProductResponse.model_validate(like.product).model_dump(),
+        }
+        items.append(item)
+
+    return PaginatedData(
+        items=items,
+        total=total,
+        page=page,
+        page_size=page_size,
+    )
+
+
 # ── 点赞 ──
 
 async def toggle_like(
@@ -224,11 +266,13 @@ async def toggle_like(
         # 已点赞 → 取消
         await db.delete(like)
         await db.flush()
+        liked = False
     else:
         # 未点赞 → 添加
         like = Like(user_id=user.id, product_id=product_id)
         db.add(like)
         await db.flush()
+        liked = True
 
     # 统计当前点赞数
     count_result = await db.execute(
@@ -236,4 +280,4 @@ async def toggle_like(
     )
     like_count = count_result.scalar() or 0
 
-    return {"liked": like is None, "like_count": like_count}
+    return {"liked": liked, "like_count": like_count}

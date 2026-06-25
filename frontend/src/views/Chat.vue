@@ -75,7 +75,7 @@
               :rows="2"
               maxlength="500"
               placeholder="输入消息..."
-              @keydown.enter.exact="handleSend"
+              @keydown.enter.exact.prevent="handleSend"
             />
             <el-button type="primary" :disabled="!inputText.trim()" @click="handleSend" style="margin-top: 8px">
               发送

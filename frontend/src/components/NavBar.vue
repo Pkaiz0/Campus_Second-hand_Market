@@ -1,11 +1,11 @@
 <template>
   <header class="navbar">
     <div class="navbar-inner">
-      <!-- Left: Logo -->
-      <router-link to="/" class="logo">
+      <!-- Logo -->
+      <div class="logo" @click="goHome">
         <div class="logo-icon">
           <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <circle cx="16" cy="16" r="15" fill="#FF6A00"/>
+            <circle cx="16" cy="16" r="15" fill="#F97316"/>
             <path d="M10 18c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
             <circle cx="12" cy="13" r="1.5" fill="#fff"/>
             <circle cx="20" cy="13" r="1.5" fill="#fff"/>
@@ -13,9 +13,9 @@
           </svg>
         </div>
         <span class="logo-text">校园二手</span>
-      </router-link>
+      </div>
 
-      <!-- Center: Search -->
+      <!-- Search -->
       <div class="nav-search">
         <el-input
           v-model="keyword"
@@ -31,7 +31,7 @@
         </el-input>
       </div>
 
-      <!-- Right: User area -->
+      <!-- User area -->
       <div class="nav-right">
         <template v-if="authStore.isLoggedIn">
           <el-dropdown trigger="click" @command="handleCommand">
@@ -50,9 +50,6 @@
                 <el-dropdown-item command="publish">
                   <el-icon><Plus /></el-icon>发布商品
                 </el-dropdown-item>
-                <el-dropdown-item command="favorites">
-                  <el-icon><Star /></el-icon>我的收藏
-                </el-dropdown-item>
                 <el-dropdown-item command="chat">
                   <el-icon><ChatDotRound /></el-icon>消息
                 </el-dropdown-item>
@@ -64,8 +61,8 @@
           </el-dropdown>
         </template>
         <template v-else>
-          <el-button class="btn-login" @click="$router.push('/login')">登录</el-button>
-          <el-button class="btn-register" @click="$router.push('/register')">注册</el-button>
+          <el-button class="btn-login" @click="$emit('show-login')">登录</el-button>
+          <el-button class="btn-register" @click="$emit('show-register')">注册</el-button>
         </template>
       </div>
     </div>
@@ -87,6 +84,12 @@ import {
   SwitchButton,
 } from '@element-plus/icons-vue'
 
+const emit = defineEmits<{
+  'show-login': []
+  'show-register': []
+  'go-home': []
+}>()
+
 const router = useRouter()
 const authStore = useAuthStore()
 const { handleLogout } = useAuth()
@@ -98,6 +101,11 @@ onMounted(async () => {
   }
 })
 
+function goHome() {
+  emit('go-home')
+  router.push('/')
+}
+
 function handleSearch() {
   router.push({ path: '/', query: keyword.value ? { keyword: keyword.value } : {} })
 }
@@ -106,7 +114,6 @@ function handleCommand(cmd: string) {
   switch (cmd) {
     case 'me': router.push('/me'); break
     case 'publish': router.push('/publish'); break
-    case 'favorites': router.push('/me/favorites'); break
     case 'chat': router.push('/chat'); break
     case 'logout': handleLogout(); break
   }
@@ -116,12 +123,12 @@ function handleCommand(cmd: string) {
 <style scoped>
 .navbar {
   background: #fff;
-  border-bottom: 1px solid #F0F0F0;
-  padding: 0 24px;
+  border-bottom: 1px solid var(--el-border-color-light);
+  padding: 0 var(--spacing-lg);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 
 .navbar-inner {
@@ -129,7 +136,7 @@ function handleCommand(cmd: string) {
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 24px;
+  justify-content: space-between;
   height: 60px;
 }
 
@@ -137,9 +144,10 @@ function handleCommand(cmd: string) {
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
   text-decoration: none;
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .logo-icon {
@@ -148,50 +156,57 @@ function handleCommand(cmd: string) {
 }
 
 .logo-text {
+  font-family: 'Poppins', sans-serif;
   font-size: 18px;
   font-weight: 700;
-  color: #FF6A00;
+  color: var(--color-primary);
   white-space: nowrap;
 }
 
 /* Search */
 .nav-search {
   flex: 1;
-  max-width: 520px;
+  max-width: 560px;
+  margin: 0 var(--spacing-lg);
 }
 
 .nav-search :deep(.el-input__wrapper) {
-  border-radius: 20px;
-  box-shadow: 0 0 0 1px #FFD9B3 inset;
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 0 1px var(--color-primary-border) inset;
   transition: box-shadow 0.2s;
+  padding-right: 0;
 }
 
 .nav-search :deep(.el-input__wrapper:hover),
 .nav-search :deep(.el-input__wrapper.is-focus) {
-  box-shadow: 0 0 0 2px #FF6A00 inset;
+  box-shadow: 0 0 0 2px var(--color-primary) inset;
 }
 
 .nav-search :deep(.el-input-group__append) {
-  background: #FF6A00;
-  border-color: #FF6A00;
-  border-radius: 0 20px 20px 0;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
   color: #fff;
+  padding: 0 20px;
+  margin: 0;
 }
 
 .nav-search :deep(.el-input-group__append .el-button) {
   color: #fff;
+  font-weight: 500;
+  letter-spacing: 1px;
 }
 
 .nav-search :deep(.el-input-group__append:hover) {
-  background: #E55D00;
-  border-color: #E55D00;
+  background: var(--el-color-primary-dark-2);
+  border-color: var(--el-color-primary-dark-2);
 }
 
 /* Right */
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-md);
   flex-shrink: 0;
 }
 
@@ -200,18 +215,18 @@ function handleCommand(cmd: string) {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 8px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
   transition: background 0.2s;
 }
 
 .user-avatar-wrap:hover {
-  background: #FFF7ED;
+  background: var(--color-primary-bg);
 }
 
 .username {
   font-size: 14px;
-  color: #333;
+  color: var(--color-foreground);
   max-width: 80px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -220,43 +235,39 @@ function handleCommand(cmd: string) {
 
 .arrow {
   font-size: 12px;
-  color: #999;
+  color: var(--color-muted);
 }
 
 .btn-login {
-  border-color: #FF6A00;
-  color: #FF6A00;
-  border-radius: 20px;
-  padding: 8px 20px;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  border-radius: var(--radius-full);
+  padding: var(--spacing-sm) var(--spacing-lg);
 }
 
 .btn-login:hover {
-  background: #FFF7ED;
-  border-color: #FF6A00;
-  color: #FF6A00;
+  background: var(--color-primary-bg);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .btn-register {
-  background: #FF6A00;
-  border-color: #FF6A00;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
   color: #fff;
-  border-radius: 20px;
-  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  padding: var(--spacing-sm) var(--spacing-lg);
 }
 
 .btn-register:hover {
-  background: #E55D00;
-  border-color: #E55D00;
+  background: var(--el-color-primary-dark-2);
+  border-color: var(--el-color-primary-dark-2);
   color: #fff;
 }
 
 @media (max-width: 768px) {
   .navbar {
-    padding: 0 12px;
-  }
-
-  .navbar-inner {
-    gap: 12px;
+    padding: 0 var(--spacing-md);
   }
 
   .logo-text {
@@ -265,6 +276,7 @@ function handleCommand(cmd: string) {
 
   .nav-search {
     max-width: none;
+    margin: 0 var(--spacing-sm);
   }
 
   .username {

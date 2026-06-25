@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     oss_endpoint: str = "oss-cn-hangzhou.aliyuncs.com"
     oss_bucket_name: str = "campus-market"
 
+    # AI - MiMo
+    mimo_api_key: str = ""
+
     # 上传限制
     max_upload_size_mb: int = 5
     allowed_image_types: list[str] = ["image/jpeg", "image/png", "image/webp"]
